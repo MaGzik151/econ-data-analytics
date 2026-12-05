@@ -22,5 +22,5 @@
 
 ## Контакты
 * **Максим Рогачёв** — ОП «Экономика и статистика», НИУ ВШЭ
-* **Telegram:** `@username`
-* **Email:** `email@edu.hse.ru`
+* **Telegram:** `@MaksimR_A`
+* **Email:** `max_maximus2006@mail.ru`
