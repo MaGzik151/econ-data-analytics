@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Loglinear analysis variant 6</title>
+<style>
+body { font-family: Arial, sans-serif; line-height: 1.35; margin: 32px; color: #222; }
+h1,h2,h3 { margin-top: 1.2em; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0 24px; }
+th, td { border: 1px solid #999; padding: 6px 8px; text-align: center; }
+th { background: #f1f1f1; }
+.good { background: #e8f6e8; }
+.bad { background: #fdecec; }
+.note { background: #fff8dc; padding: 10px 12px; border-left: 4px solid #d4a017; }
+code { background:#f7f7f7; padding:2px 4px; }
+</style>
+</head>
+<body>
+<h1>Домашняя работа №4 — логлинейный анализ (вариант 6)</h1>
+
+<p><b>Исходные частоты:</b><br>
+n<sub>111</sub>=297, n<sub>121</sub>=53, n<sub>211</sub>=233, n<sub>221</sub>=82,<br>
+n<sub>112</sub>=401, n<sub>122</sub>=74, n<sub>212</sub>=359, n<sub>222</sub>=87.</p>
+
+<p><b>Кодировка категорий:</b><br>
+X: 1 — организации, 2 — частные лица;<br>
+Y: 1 — удовлетворены, 2 — не удовлетворены;<br>
+Z: 1 — высокая квалификация, 2 — недостаточная квалификация.</p>
+
+<div class="note">
+α = 0.01;&nbsp;
+√D(u) = 0.0328;&nbsp;
+t<sub>кр</sub> = 2.5758.
+</div>
+
+<h2>1. Анализ насыщенной модели</h2>
+<table>
+<tr><th>Параметр</th><th>Оценка</th><th>u станд</th><th>Значимость</th></tr>
+<tr><td>u0</td><td>5.0211</td><td>152.9110</td><td>значим</td></tr><tr><td>u1(X)</td><td>-0.0306</td><td>-0.9324</td><td>незначим</td></tr><tr><td>u1(Y)</td><td>0.7344</td><td>22.3646</td><td>значим</td></tr><tr><td>u1(Z)</td><td>-0.1407</td><td>-4.2843</td><td>значим</td></tr><tr><td>u11(XY)</td><td>0.1190</td><td>3.6225</td><td>значим</td></tr><tr><td>u11(XZ)</td><td>-0.0178</td><td>-0.5426</td><td>незначим</td></tr><tr><td>u11(YZ)</td><td>-0.0424</td><td>-1.2926</td><td>незначим</td></tr><tr><td>u111(XYZ)</td><td>0.0508</td><td>1.5479</td><td>незначим</td></tr>
+</table>
+
+<p><b>Вывод:</b> моделью, близкой к оптимальной, является <b>IV(1). XY/Z</b>, так как значимы
+главные эффекты Y и Z и взаимодействие XY, а взаимодействия XZ, YZ и XYZ незначимы при α=0.01.</p>
+
+<h2>2. Поиск оптимальной модели</h2>
+<table>
+<tr><th>Модель</th><th>χ² (Пирсон)</th><th>χ²<sub>кр</sub></th><th>Вывод</th></tr>
+<tr><td>I. XYZ</td><td>0.0000</td><td>—</td><td>насыщенная</td></tr>
+<tr class='good'><td>II. XY/YZ/XZ</td><td>2.4010</td><td>6.6349</td><td>адекватна</td></tr>
+<tr class='good'><td>III(1). XY/XZ</td><td>4.5792</td><td>9.2103</td><td>адекватна</td></tr>
+<tr class='good'><td>III(2). XY/YZ</td><td>2.6954</td><td>9.2103</td><td>адекватна</td></tr>
+<tr class='bad'><td>III(3). XZ/YZ</td><td>14.6095</td><td>9.2103</td><td>неадекватна</td></tr>
+<tr class='good'><td>IV(1). XY/Z</td><td>4.7355</td><td>11.3449</td><td>адекватна</td></tr>
+<tr class='bad'><td>IV(2). YZ/X</td><td>14.7701</td><td>11.3449</td><td>неадекватна</td></tr>
+<tr class='bad'><td>IV(3). XZ/Y</td><td>17.3097</td><td>11.3449</td><td>неадекватна</td></tr>
+<tr class='bad'><td>V. X/Y/Z</td><td>17.3488</td><td>13.2767</td><td>неадекватна</td></tr>
+<tr class='bad'><td>VI(1). XY</td><td>45.9336</td><td>13.2767</td><td>неадекватна</td></tr>
+<tr class='bad'><td>VI(2). YZ</td><td>17.3287</td><td>13.2767</td><td>неадекватна</td></tr>
+<tr class='bad'><td>VI(3). XZ</td><td>633.4841</td><td>13.2767</td><td>неадекватна</td></tr>
+<tr class='bad'><td>VII(1). X/Y</td><td>56.9144</td><td>15.0863</td><td>неадекватна</td></tr>
+<tr class='bad'><td>VII(2). Y/Z</td><td>19.7096</td><td>15.0863</td><td>неадекватна</td></tr>
+<tr class='bad'><td>VII(3). X/Z</td><td>634.3526</td><td>15.0863</td><td>неадекватна</td></tr>
+<tr class='bad'><td>VIII(1). X</td><td>699.4042</td><td>16.8119</td><td>неадекватна</td></tr>
+<tr class='bad'><td>VIII(2). Y</td><td>59.2011</td><td>16.8119</td><td>неадекватна</td></tr>
+<tr class='bad'><td>VIII(3). Z</td><td>643.2474</td><td>16.8119</td><td>неадекватна</td></tr>
+<tr class='bad'><td>IX. Equal</td><td>707.8613</td><td>18.4753</td><td>неадекватна</td></tr>
+</table>
+
+<p><b>Лучшая модель условной независимости:</b> <b>III(2). XY/YZ</b> (χ²=2.6954 &lt; 9.2103).</p>
+
+<h3>Модель условной независимости III(2). XY/YZ</h3>
+<table>
+<tr><th>Теоретическая частота</th><th>Значение</th></tr>
+<tr><td>n*111</td><td>286.7752</td></tr>
+<tr><td>n*121</td><td>57.9223</td></tr>
+<tr><td>n*211</td><td>243.2248</td></tr>
+<tr><td>n*221</td><td>77.0777</td></tr>
+<tr><td>n*112</td><td>411.2248</td></tr>
+<tr><td>n*122</td><td>69.0777</td></tr>
+<tr><td>n*212</td><td>348.7752</td></tr>
+<tr><td>n*222</td><td>91.9223</td></tr>
+</table>
+
+<table>
+<tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>u0</td><td>5.0233</td></tr>
+<tr><td>u1(X)</td><td>-0.0302</td></tr>
+<tr><td>u1(Y)</td><td>0.7333</td></tr>
+<tr><td>u1(Z)</td><td>-0.1341</td></tr>
+<tr><td>u11(XY)</td><td>0.1126</td></tr>
+<tr><td>u11(XZ)</td><td>0.0000</td></tr>
+<tr><td>u11(YZ)</td><td>-0.0461</td></tr>
+<tr><td>u111(XYZ)</td><td>0.0000</td></tr>
+</table>
+
+<p><b>Оптимальная модель:</b> <b>IV(1). XY/Z</b>.</p>
+
+<h3>Оптимальная модель IV(1). XY/Z</h3>
+<table>
+<tr><th>Теоретическая частота</th><th>Значение</th></tr>
+<tr><td>n*111</td><td>292.6671</td></tr>
+<tr><td>n*121</td><td>53.2503</td></tr>
+<tr><td>n*211</td><td>248.2219</td></tr>
+<tr><td>n*221</td><td>70.8607</td></tr>
+<tr><td>n*112</td><td>405.3329</td></tr>
+<tr><td>n*122</td><td>73.7497</td></tr>
+<tr><td>n*212</td><td>343.7781</td></tr>
+<tr><td>n*222</td><td>98.1393</td></tr>
+</table>
+
+<table>
+<tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>u0</td><td>5.0201</td></tr>
+<tr><td>u1(X)</td><td>-0.0302</td></tr>
+<tr><td>u1(Y)</td><td>0.7394</td></tr>
+<tr><td>u1(Z)</td><td>-0.1628</td></tr>
+<tr><td>u11(XY)</td><td>0.1126</td></tr>
+<tr><td>u11(XZ)</td><td>0.0000</td></tr>
+<tr><td>u11(YZ)</td><td>0.0000</td></tr>
+<tr><td>u111(XYZ)</td><td>0.0000</td></tr>
+</table>
+
+<p><b>Характеристика оптимальной модели:</b>
+признак <b>Z</b> независим от совместного распределения признаков <b>X</b> и <b>Y</b>;
+в данных сохраняется только связь между <b>X</b> и <b>Y</b>.</p>
+
+<h2>3. Проверка значимости групп параметров</h2>
+<table>
+<tr><th>Проверка</th><th>Модель 1</th><th>Модель 2</th><th>χ²(u)</th><th>ν</th><th>χ²<sub>кр</sub></th><th>Вывод</th></tr>
+<tr><td>трехфакторное взаимодействие</td><td>I. XYZ</td><td>II. XY/YZ/XZ</td><td>2.4048</td><td>1</td><td>6.6349</td><td>незначимо</td></tr>
+<tr><td>двухфакторные взаимодействия</td><td>II. XY/YZ/XZ</td><td>V. X/Y/Z</td><td>14.4223</td><td>3</td><td>11.3449</td><td>значимы</td></tr>
+<tr><td>главные эффекты</td><td>V. X/Y/Z</td><td>IX. Equal</td><td>716.0533</td><td>3</td><td>11.3449</td><td>значимы</td></tr>
+</table>
+
+<h2>4. Таблица для задания в R</h2>
+<table>
+<tr><th>Модель</th><th>Статистика G²</th><th>df</th><th>p-value</th><th>Теор. частота n*(2,1,2)</th><th>Главный эффект 2-й категории Z</th></tr>
+<tr><td>I. XYZ</td><td>0.0000</td><td>0</td><td>—</td><td>359.0000</td><td>0.1407</td></tr>
+<tr><td>II. XY/YZ/XZ</td><td>2.4048</td><td>1</td><td>0.120965</td><td>353.0786</td><td>0.1338</td></tr>
+<tr><td>III(1). XY/XZ</td><td>4.5379</td><td>2</td><td>0.103420</td><td>346.9540</td><td>0.1633</td></tr>
+<tr><td>III(2). XY/YZ</td><td>2.6992</td><td>2</td><td>0.259346</td><td>348.7752</td><td>0.1341</td></tr>
+<tr><td>III(3). XZ/YZ</td><td>14.6425</td><td>2</td><td>0.000661</td><td>368.0347</td><td>0.1346</td></tr>
+<tr><td>IV(1). XY/Z</td><td>4.7109</td><td>3</td><td>0.194236</td><td>343.7781</td><td>0.1628</td></tr>
+<tr><td>IV(2). YZ/X</td><td>14.8154</td><td>3</td><td>0.001981</td><td>364.6658</td><td>0.1341</td></tr>
+<tr><td>IV(3). XZ/Y</td><td>16.6541</td><td>3</td><td>0.000832</td><td>362.7617</td><td>0.1633</td></tr>
+<tr><td>V. X/Y/Z</td><td>16.8271</td><td>4</td><td>0.002088</td><td>359.4410</td><td>0.1628</td></tr>
+<tr><td>VI(1). XY</td><td>46.2137</td><td>4</td><td>0.000000</td><td>296.0000</td><td>-0.0000</td></tr>
+<tr><td>VI(2). YZ</td><td>17.3987</td><td>4</td><td>0.001617</td><td>380.0000</td><td>0.1341</td></tr>
+<tr><td>VI(3). XZ</td><td>688.6212</td><td>4</td><td>0.000000</td><td>223.0000</td><td>0.1633</td></tr>
+<tr><td>VII(1). X/Y</td><td>58.3300</td><td>5</td><td>0.000000</td><td>309.4861</td><td>-0.0000</td></tr>
+<tr><td>VII(2). Y/Z</td><td>19.4104</td><td>5</td><td>0.001611</td><td>374.5555</td><td>0.1628</td></tr>
+<tr><td>VII(3). X/Z</td><td>688.7942</td><td>5</td><td>0.000000</td><td>220.9587</td><td>0.1628</td></tr>
+<tr><td>VIII(1). X</td><td>730.2971</td><td>6</td><td>0.000000</td><td>190.2500</td><td>-0.0000</td></tr>
+<tr><td>VIII(2). Y</td><td>60.9133</td><td>6</td><td>0.000000</td><td>322.5000</td><td>-0.0000</td></tr>
+<tr><td>VIII(3). Z</td><td>691.3775</td><td>6</td><td>0.000000</td><td>230.2500</td><td>0.1628</td></tr>
+<tr><td>IX. Equal</td><td>732.8803</td><td>7</td><td>0.000000</td><td>198.2500</td><td>-0.0000</td></tr>
+
+</table>
+
+</body></html>
